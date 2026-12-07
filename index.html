@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recycling Room Guide · 1108 Pendrell</title>
+<meta name="description" content="Where each item goes in the 1108 Pendrell recycling room.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff; --panel:#f4f7f9; --ink:#475f6a; --slate:#69788b; --blue:#477ba8;
+  --hair:rgba(105,120,139,.3); --hair-soft:rgba(105,120,139,.16);
+  --maxw:1120px; --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Asap,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:28px 22px 72px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;border-radius:0 0 6px 0}
+.skip:focus{left:0;z-index:50}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--ink);margin:0 0 14px}
+h1{font-size:clamp(34px,6vw,50px);line-height:1.1;font-weight:500;color:var(--slate);margin:0 0 16px}
+h1 em{font-style:italic;font-weight:400}
+h2{font-size:26px;font-weight:600;color:var(--slate);margin:0 0 14px;line-height:1.2}
+.lede{max-width:34em;margin:0 0 14px;font-size:19px}
+.dl{margin:0 0 30px;font-weight:600}
+.dl a{color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--blue);text-decoration-thickness:2px}
+header.top{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-bottom:1px solid var(--hair);padding-bottom:16px;margin-bottom:44px}
+.brand{font-weight:600;color:var(--ink)}
+header.top a{color:var(--ink);text-underline-offset:4px}
+
+/* search */
+.search{max-width:560px;margin:0 0 34px}
+.search label{display:block;font-weight:600;margin-bottom:8px}
+.search input{width:100%;font:inherit;color:var(--ink);padding:13px 16px;border:1.5px solid var(--slate);border-radius:8px;background:var(--paper)}
+.search input::placeholder{color:var(--slate);opacity:1}
+.results{list-style:none;margin:10px 0 0;padding:0;border:1px solid var(--hair);border-radius:8px;overflow:hidden}
+.results:empty{display:none}
+.results li+li{border-top:1px solid var(--hair-soft)}
+.results button,.results .away{display:flex;justify-content:space-between;gap:14px;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:0;padding:12px 16px}
+.results button{cursor:pointer}
+.results button:hover{background:var(--panel)}
+.results .to{font-weight:600;text-align:right}
+.status{margin:10px 0 0;min-height:1.5em}
+
+/* filter */
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}
+.filter{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--ink);background:var(--paper);border:1.5px solid var(--hair);border-radius:100px;padding:9px 18px;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{color:#fff;background:var(--ink);border-color:var(--ink)}
+.count{font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin:0}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));border-top:1px solid var(--hair);border-left:1px solid var(--hair)}
+.bin-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:0;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:22px 22px 20px;cursor:pointer;min-height:262px;transition:background .2s var(--ease)}
+.bin-card:hover{background:var(--panel)}
+.bin-card[hidden]{display:none}
+.v-figure{width:110px;height:88px;margin-bottom:12px}
+.v-figure svg,.p-figure svg{width:100%;height:100%;display:block}
+.v-line{fill:none;stroke:var(--slate);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;transition:stroke .2s var(--ease)}
+.v-soft{fill:none;stroke:var(--slate);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.7}
+.bin-card:hover .v-line,.bin-card:focus-visible .v-line{stroke:var(--blue)}
+.bc-fam{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin:0 0 4px}
+.bc-name{font-size:21px;font-weight:600;color:var(--slate);margin:0 0 6px;line-height:1.2}
+.bc-note{margin:0}
+.bc-open{margin-top:auto;padding-top:14px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:5px;text-decoration-thickness:2px}
+
+/* sections */
+section.block{margin-top:64px;max-width:760px}
+ol.steps{padding-left:1.3em;margin:0}
+ol.steps li{margin-bottom:8px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--hair)}
+th{font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+td a,section a,footer a,.results a,.status a{color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--blue);text-decoration-thickness:2px}
+footer{margin-top:64px;border-top:1px solid var(--hair);padding-top:20px}
+
+/* keeps the address in step with the open bin; skipped where the browser blocks it, such as an embedded preview */
+function setHash(h){try{history.replaceState(null,"",h||location.pathname+location.search)}catch(e){}}
+
+/* panel */
+.scrim{position:fixed;inset:0;background:rgba(71,95,106,.38);opacity:0;transition:opacity .28s var(--ease);z-index:20}
+.scrim.is-open{opacity:1}
+.panel{position:fixed;top:0;right:0;height:100%;width:min(480px,100%);background:var(--paper);border-left:1px solid var(--hair);box-shadow:-18px 0 40px rgba(71,95,106,.14);transform:translateX(102%);transition:transform .34s var(--ease);z-index:30;visibility:hidden}
+.panel.is-open{transform:none;visibility:visible}
+.panel-scroll{height:100%;overflow-y:auto;padding:24px 26px 44px}
+.panel-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.panel-top .eyebrow{margin:0}
+.closebtn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--ink);background:var(--paper);border:1.5px solid var(--hair);border-radius:100px;padding:9px 16px;cursor:pointer}
+.closebtn:hover{border-color:var(--ink)}
+.panel h2{font-size:30px;margin:0 0 6px}
+.panel-look{margin:0 0 16px}
+.p-figure{display:flex;gap:18px;align-items:center;background:var(--panel);border-radius:10px;padding:14px 20px;margin-bottom:22px}
+.p-figure svg{width:120px;height:96px;flex:none}
+.p-figure .v-line{stroke:var(--ink)}
+.p-figure .v-soft{stroke:var(--ink)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--hair);margin-bottom:18px}
+.tab{font:inherit;font-size:14px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--ink);background:none;border:0;border-bottom:3px solid transparent;padding:11px 14px;margin-bottom:-1px;cursor:pointer}
+.tab[aria-selected="true"]{border-bottom-color:var(--blue)}
+.layer ul{list-style:none;margin:0;padding:0}
+.layer li{padding:11px 0;border-bottom:1px solid var(--hair-soft)}
+.layer .goes{display:block;font-weight:600}
+.layer .goes button{font:inherit;font-weight:600;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:4px}
+.layer p{margin:0}
+
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:20px 16px 56px}
+  header.top{margin-bottom:30px}
+  .gallery{grid-template-columns:1fr 1fr}
+  .bin-card{padding:16px 14px;min-height:232px}
+  .v-figure{width:88px;height:70px}
+  .bc-name{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.dl,.search,.bar,.scrim,.panel,.bc-open{display:none!important}.bin-card{min-height:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#bins">Skip to the bins</a>
+<a class="skip" href="linear.html">Go to the linear version</a>
+<div class="wrap" id="page">
+  <header class="top">
+    <span class="brand">1108 Pendrell</span>
+    <a href="linear.html">Linear version</a>
+  </header>
+
+  <main>
+    <p class="eyebrow">Recycling room guide</p>
+    <h1>Where does it <em>go?</em></h1>
+    <p class="lede">Sort at home. Drop it off in about a minute. Choose a bin to see what goes in it, or search for an item.</p>
+    <p class="dl"><a href="cheat-sheet.pdf" download>Download the one-page cheat sheet (PDF)</a><br><a href="linear.html">Read the linear version: one column, nothing to open</a></p>
+
+    <div class="search" role="search">
+      <label for="q">Search for an item</label>
+      <input id="q" type="search" autocomplete="off" placeholder="Try “pizza box” or “batteries”" aria-describedby="status">
+      <ul class="results" id="results"></ul>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="bar" id="bins">
+      <div class="filter" role="group" aria-label="Show bins by family" id="filter"></div>
+      <p class="count" id="count" role="status" aria-live="polite"></p>
+    </div>
+    <div class="gallery" id="gallery"></div>
+
+    <section class="block" id="not-sure">
+      <h2>Not sure where something goes?</h2>
+      <ol class="steps">
+        <li>Look at the picture label on the bin lid.</li>
+        <li>Search the item on this page or in the <a href="https://recyclebc.ca/app/">Recycle BC app</a>.</li>
+        <li>If you still cannot tell, put it in the garbage. One wrong item can spoil a whole cart of recycling.</li>
+      </ol>
+    </section>
+
+    <section class="block" id="away">
+      <h2>Things that leave the building</h2>
+      <p>No bin in the room takes these.</p>
+      <table>
+        <thead><tr><th scope="col">Item</th><th scope="col">Where it goes</th></tr></thead>
+        <tbody>
+          <tr><td>Foam packaging, such as Styrofoam</td><td><a href="https://recyclebc.ca/what-can-i-recycle/foam-packaging/">A Recycle BC depot</a></td></tr>
+          <tr><td>Electronics and small appliances</td><td><a href="https://www.return-it.ca/electronics">A Return-It electronics location</a></td></tr>
+          <tr><td>Light bulbs</td><td><a href="https://www.productcare.org/lights/">A Product Care light recycling location</a></td></tr>
+          <tr><td>Medications</td><td><a href="https://www2.gov.bc.ca/gov/content/environment/waste-management/recycling/extended-producer-responsibility/pharmaceuticals">A pharmacy in the BC Medications Return Program</a></td></tr>
+          <tr><td>Paint and household hazardous items</td><td><a href="https://www.productcare.org/province/british-columbia/">A Product Care recycling location</a></td></tr>
+          <tr><td>Oil, propane, and anything else</td><td><a href="https://metrovancouverrecycles.org">Search the item at Metro Vancouver Recycles</a></td></tr>
+          <tr><td>Furniture, mattresses, and large items</td><td><a href="https://westendrecycling.ca/">West End Recycling</a>, 672-667-5335</td></tr>
+        </tbody>
+      </table>
+          </section>
+  </main>
+
+  <footer>
+    <p>A bin is full or damaged? Send a request in the Building Stack app. It goes to Winnie Xie, Community Manager, Bosa Properties.</p>
+  </footer>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="p-title" aria-hidden="true" tabindex="-1">
+  <div class="panel-scroll">
+    <div class="panel-top">
+      <p class="eyebrow" id="p-fam"></p>
+      <button class="closebtn" id="closebtn" type="button">Close</button>
+    </div>
+    <h2 id="p-title"></h2>
+    <p class="panel-look" id="p-look"></p>
+    <div class="p-figure" id="p-figure" aria-hidden="true"></div>
+    <div class="tabs" role="tablist" aria-label="Bin guide">
+      <button class="tab" role="tab" id="t-yes" aria-controls="l-yes" aria-selected="true" type="button">Yes</button>
+      <button class="tab" role="tab" id="t-no" aria-controls="l-no" aria-selected="false" tabindex="-1" type="button">Not here</button>
+      <button class="tab" role="tab" id="t-tip" aria-controls="l-tip" aria-selected="false" tabindex="-1" type="button">Tip</button>
+    </div>
+    <div class="layer" id="l-yes" role="tabpanel" aria-labelledby="t-yes" tabindex="0"></div>
+    <div class="layer" id="l-no" role="tabpanel" aria-labelledby="t-no" tabindex="0" hidden></div>
+    <div class="layer" id="l-tip" role="tabpanel" aria-labelledby="t-tip" tabindex="0" hidden></div>
+  </div>
+</aside>
+
+<script>
+const BINS=[{"id": "paper", "fam": "Recycle", "name": "Paper", "look": "Blue carts with a yellow PAPER label", "note": "Paper, mail, and small boxes.", "yes": ["Paper, mail, envelopes, and flyers", "Newspapers and magazines", "Paper bags and gift bags", "Cereal, cracker, and shoe boxes, flattened", "Clean pizza boxes and egg cartons", "Shredded paper, inside a paper bag"], "no": [["Books", "Neighbour shelf"], ["Plastic bags and wrappers", "Flexible plastics"], ["Coffee cups and cartons", "Containers"], ["Greasy or food-soiled paper", "Organics"]], "tip": "Flatten boxes so the carts hold more. Everything must fit inside the cart with the lid down.", "icon": "<path class=\"v-line\" d=\"M40 22 L70 22 L82 34 L82 76 L40 76 Z\"/><path class=\"v-line\" d=\"M70 22 L70 34 L82 34\"/><path class=\"v-soft\" d=\"M48 42 L74 42 M48 50 L74 50 M48 58 L74 58 M48 66 L64 66\"/><path class=\"v-soft\" d=\"M24 84 Q60 90 96 84\"/>", "bin": "<path d=\"M16 34 L72 34 L66 80 L22 80 Z\" fill=\"#3b6fc4\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M12 26 Q12 22 16 22 L72 22 Q76 22 76 26 L76 34 L12 34 Z\" fill=\"#3b6fc4\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"28\" cy=\"82\" r=\"6\" fill=\"#fff\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><rect x=\"28\" y=\"42\" width=\"32\" height=\"12\" rx=\"1.5\" fill=\"#f4d94a\" stroke=\"#475f6a\" stroke-width=\"1.2\"/>"}, {"id": "cardboard", "fam": "Recycle", "name": "Flattened cardboard", "look": "Green dumpsters with a yellow “Flattened Cardboard Only” label", "note": "Shipping and moving boxes.", "yes": ["Shipping boxes, flattened", "Moving boxes, flattened"], "no": [["Air pillows and plastic wrap from inside the box", "Flexible plastics"], ["Foam packaging", "A Recycle BC depot"], ["Anything that is not cardboard", ""]], "tip": "Big boxes go here. Small boxes, such as cereal boxes, can go in the Paper carts.", "icon": "<path class=\"v-line\" d=\"M34 44 L60 52 L86 44 L86 70 L60 80 L34 70 Z\"/><path class=\"v-line\" d=\"M60 52 L60 80\"/><path class=\"v-line\" d=\"M34 44 L60 36 L86 44\"/><path class=\"v-line\" d=\"M34 44 L26 34 L52 26 L60 36\"/><path class=\"v-line\" d=\"M86 44 L94 34 L68 26 L60 36\"/><path class=\"v-soft\" d=\"M44 60 L52 62.5\"/><path class=\"v-soft\" d=\"M24 84 Q60 90 96 84\"/>", "bin": "<path d=\"M4 40 L84 40 L76 80 L12 80 Z\" fill=\"#2e7d4f\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M2 40 L10 26 L86 30 L86 40 Z\" fill=\"#475f6a\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><rect x=\"22\" y=\"50\" width=\"44\" height=\"11\" rx=\"1.5\" fill=\"#f4d94a\" stroke=\"#475f6a\" stroke-width=\"1.2\"/><circle cx=\"20\" cy=\"83\" r=\"4\" fill=\"#fff\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"68\" cy=\"83\" r=\"4\" fill=\"#fff\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/>"}, {"id": "containers", "fam": "Recycle", "name": "Containers", "look": "Blue carts with a blue CONTAINERS label", "note": "Plastic, metal, cartons, and cups.", "yes": ["Plastic bottles, jugs, tubs, and clamshells, with their lids", "Food cans and their lids", "Aluminum foil and foil trays", "Empty spray cans", "Milk, soup, and broth cartons", "Paper coffee cups and ice cream tubs"], "no": [["Glass", "Glass"], ["Plastic bags and wrap", "Flexible plastics"], ["Batteries", "Batteries"], ["Propane and other hazardous items", "A depot that takes them"]], "tip": "Empty and rinse. It does not need to be spotless.", "icon": "<path class=\"v-line\" d=\"M30 50 L30 76 Q30 78 32 78 L48 78 Q50 78 50 76 L50 50\"/><path class=\"v-line\" d=\"M28 50 L52 50\"/><path class=\"v-soft\" d=\"M30 58 L50 58 M30 70 L50 70\"/><path class=\"v-line\" d=\"M62 78 L62 46 Q62 40 66 38 L66 30 L74 30 L74 38 Q78 40 78 46 L78 78 Z\"/><path class=\"v-line\" d=\"M65 30 L75 30\"/><path class=\"v-soft\" d=\"M62 54 L78 54 M62 68 L78 68\"/><path class=\"v-line\" d=\"M86 78 L86 52 L92 44 L98 52 L98 78 Z\"/><path class=\"v-line\" d=\"M86 52 L98 52\"/><path class=\"v-soft\" d=\"M92 44 L92 40\"/><path class=\"v-soft\" d=\"M24 84 Q60 90 96 84\"/>", "bin": "<path d=\"M16 34 L72 34 L66 80 L22 80 Z\" fill=\"#3b6fc4\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M12 26 Q12 22 16 22 L72 22 Q76 22 76 26 L76 34 L12 34 Z\" fill=\"#3b6fc4\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"28\" cy=\"82\" r=\"6\" fill=\"#fff\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><rect x=\"28\" y=\"42\" width=\"32\" height=\"12\" rx=\"1.5\" fill=\"#3f9bd8\" stroke=\"#475f6a\" stroke-width=\"1.2\"/>"}, {"id": "glass", "fam": "Recycle", "name": "Glass", "look": "Blue cart with a grey lid, marked “Glass bottles + jars only”", "note": "Jars and bottles with no refund.", "yes": ["Glass jars, such as pasta sauce, pickle, and jam jars", "Glass bottles with no refund, such as oil and vinegar bottles"], "no": [["Jar and bottle lids", "Containers"], ["Wine, beer, and liquor bottles", "Refundable drink containers"], ["Drinking glasses, dishes, and mugs", "Garbage"], ["Mirrors and light bulbs", "A recycling depot"]], "tip": "Empty and rinse. Labels can stay on.", "icon": "<path class=\"v-line\" d=\"M36 46 Q32 48 32 54 L32 74 Q32 78 36 78 L56 78 Q60 78 60 74 L60 54 Q60 48 56 46\"/><path class=\"v-line\" d=\"M35 40 L57 40 L57 46 L35 46 Z\"/><path class=\"v-soft\" d=\"M38 58 L38 70\"/><path class=\"v-line\" d=\"M74 78 L74 50 Q74 44 78 40 L78 26 L86 26 L86 40 Q90 44 90 50 L90 78 Z\"/><path class=\"v-soft\" d=\"M78 30 L86 30\"/><path class=\"v-soft\" d=\"M78 56 L78 70\"/><path class=\"v-soft\" d=\"M24 84 Q60 90 96 84\"/>", "bin": "<path d=\"M16 34 L72 34 L66 80 L22 80 Z\" fill=\"#3b6fc4\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M12 26 Q12 22 16 22 L72 22 Q76 22 76 26 L76 34 L12 34 Z\" fill=\"#c9c7c5\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"28\" cy=\"82\" r=\"6\" fill=\"#fff\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/>"}, {"id": "flexible", "fam": "Recycle", "name": "Flexible plastics", "look": "Pink cart", "note": "Bags, wrappers, and pouches.", "yes": ["Plastic bags and bread bags", "The plastic wrap around paper towels or toilet paper", "Chip bags, candy wrappers, and snack bar wrappers", "Zipper bags and stand-up pouches", "Bubble wrap, air pillows, and padded plastic mailers", "Woven and mesh bags, such as rice bags and onion bags"], "no": [["Compostable or biodegradable bags", "Garbage"], ["Garbage bags", "Garbage"], ["Squeeze tubes, such as toothpaste tubes", "Garbage"], ["Six-pack rings and plastic strapping", "Garbage"], ["Crinkly cellophane, such as flower wrap", "Garbage"], ["Paper with a plastic lining", "Garbage"]], "tip": "Stuff all your soft plastics inside one bag, then drop the bundle in. This is the one bin where a bag is welcome.", "icon": "<path class=\"v-line\" d=\"M40 44 L38 74 Q38 78 42 78 L78 78 Q82 78 82 74 L80 44\"/><path class=\"v-line\" d=\"M40 44 Q46 50 52 44 L52 32 Q52 24 46 24 Q40 24 40 32 Z\"/><path class=\"v-line\" d=\"M80 44 Q74 50 68 44 L68 32 Q68 24 74 24 Q80 24 80 32 Z\"/><path class=\"v-line\" d=\"M52 44 Q60 48 68 44\"/><path class=\"v-soft\" d=\"M48 58 Q60 64 72 58 M50 68 Q60 72 70 68\"/><path class=\"v-soft\" d=\"M24 84 Q60 90 96 84\"/>", "bin": "<path d=\"M16 34 L72 34 L66 80 L22 80 Z\" fill=\"#f58bb4\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M12 26 Q12 22 16 22 L72 22 Q76 22 76 26 L76 34 L12 34 Z\" fill=\"#f58bb4\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"28\" cy=\"82\" r=\"6\" fill=\"#fff\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/>"}, {"id": "organics", "fam": "Compost", "name": "Organics", "look": "Green carts with yellow lids, marked “Organics only”", "note": "All food scraps.", "yes": ["Fruit, vegetables, meat, fish, bones, dairy, bread, and leftovers", "Coffee grounds and tea leaves", "Food-soiled paper, such as napkins and the greasy part of a pizza box", "Houseplant trimmings and cut flowers"], "no": [["Plastic bags of any kind", "Flexible plastics or Garbage"], ["Packaging, produce stickers, and elastic bands", "Garbage"], ["Pet waste and diapers", "Garbage"]], "tip": "Carry scraps down in a small pail or a paper bag, tip them in, and take the pail home. Food scraps are not allowed in the garbage anywhere in Metro Vancouver.", "icon": "<path class=\"v-line\" d=\"M60 40 Q46 32 38 44 Q32 56 42 68 Q50 78 60 74 Q70 78 78 68 Q88 56 82 44 Q74 32 60 40\"/><path class=\"v-line\" d=\"M60 40 Q60 32 64 26\"/><path class=\"v-line\" d=\"M64 30 Q72 22 80 26 Q74 34 64 30\"/><path class=\"v-soft\" d=\"M52 50 Q48 56 50 62\"/><path class=\"v-soft\" d=\"M24 84 Q60 90 96 84\"/>", "bin": "<path d=\"M16 34 L72 34 L66 80 L22 80 Z\" fill=\"#2f8a5f\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M12 26 Q12 22 16 22 L72 22 Q76 22 76 26 L76 34 L12 34 Z\" fill=\"#f6b93b\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"28\" cy=\"82\" r=\"6\" fill=\"#fff\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/>"}, {"id": "refund", "fam": "Give", "name": "Refundable drink containers", "look": "United We Can bins, near the room entrance", "note": "Drinks you paid a deposit on.", "yes": ["Pop, juice, and water bottles and cans", "Beer, wine, cider, and liquor bottles and cans", "Juice cartons and drink boxes", "Wine boxes"], "no": [["Food jars and sauce bottles", "Glass"], ["Tin cans", "Containers"], ["Oil and vinegar bottles", "Glass"], ["Soap and cleaning jugs", "Containers"], ["Plastic bags", "Flexible plastics"]], "tip": "United We Can is a Vancouver non-profit. The refunds create jobs for people in the city’s low-income communities. Wrong items cost the charity money to throw away.", "icon": "<path class=\"v-line\" d=\"M36 46 L36 74 Q36 78 40 78 L54 78 Q58 78 58 74 L58 46 Q58 42 54 40 L40 40 Q36 42 36 46\"/><path class=\"v-line\" d=\"M40 40 L42 36 L52 36 L54 40\"/><path class=\"v-soft\" d=\"M36 52 L58 52 M36 70 L58 70\"/><path class=\"v-line\" d=\"M70 78 L70 52 Q70 46 73 42 L73 28 L81 28 L81 42 Q84 46 84 52 L84 78 Z\"/><path class=\"v-soft\" d=\"M73 32 L81 32\"/><circle class=\"v-soft\" cx=\"94\" cy=\"36\" r=\"9\"/><path class=\"v-soft\" d=\"M97 32.5 Q93 30 91 33.5 Q89.5 37 92 39.5 Q94.5 41 97 39.5 M94 29.5 L94 42.5\"/><path class=\"v-soft\" d=\"M24 84 Q60 90 96 84\"/>", "bin": "<path d=\"M16 34 L72 34 L66 80 L22 80 Z\" fill=\"#3b6fc4\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M12 26 Q12 22 16 22 L72 22 Q76 22 76 26 L76 34 L12 34 Z\" fill=\"#3b6fc4\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"28\" cy=\"82\" r=\"6\" fill=\"#fff\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><rect x=\"28\" y=\"42\" width=\"32\" height=\"12\" rx=\"1.5\" fill=\"#fff\" stroke=\"#475f6a\" stroke-width=\"1.2\"/>"}, {"id": "clothes", "fam": "Give", "name": "Clothes and shoes", "look": "Green metal bin, run by Green Inspiration BC", "note": "Clean clothing and shoes.", "yes": ["Clean clothing", "Shoes, in pairs"], "no": [["Wet or dirty items", "Garbage"], ["Loose items that are not bagged", ""]], "tip": "Put everything in a tied bag before it goes in the chute. It keeps the clothes clean for the next person.", "icon": "<path class=\"v-line\" d=\"M48 26 Q60 34 72 26 L92 36 L86 50 L76 46 L76 78 L44 78 L44 46 L34 50 L28 36 Z\"/><path class=\"v-soft\" d=\"M48 26 Q60 40 72 26\"/><path class=\"v-soft\" d=\"M24 84 Q60 90 96 84\"/>", "bin": "<rect x=\"22\" y=\"18\" width=\"44\" height=\"66\" rx=\"2\" fill=\"#6fd66f\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><rect x=\"30\" y=\"28\" width=\"28\" height=\"14\" rx=\"1.5\" fill=\"#fff\" stroke=\"#475f6a\" stroke-width=\"1.4\"/>"}, {"id": "shelf", "fam": "Give", "name": "Neighbour shelf", "look": "Wire shelf just inside the door", "note": "Useful things for a neighbour.", "yes": ["Clean, working household items", "Kitchenware, books, small decor, and linens", "Things small enough to sit on the shelf"], "no": [["Broken or dirty items", "Garbage"], ["Furniture and large items", "West End Recycling"], ["Garbage or recycling", ""]], "tip": "Take what you can use. Giving is welcome, and so is taking.", "icon": "<path class=\"v-line\" d=\"M30 22 L30 82 M90 22 L90 82\"/><path class=\"v-line\" d=\"M30 50 L90 50 M30 78 L90 78\"/><path class=\"v-line\" d=\"M38 50 L38 34 L44 34 L44 50 M44 50 L44 30 L51 30 L51 50 M51 50 L56 33 L62 35 L58 50\"/><path class=\"v-line\" d=\"M66 50 Q66 38 76 38 Q86 38 86 50\"/><path class=\"v-soft\" d=\"M70 38 Q76 34 82 38\"/><path class=\"v-line\" d=\"M40 78 L40 66 L62 66 L62 78\"/><path class=\"v-soft\" d=\"M40 70 L62 70\"/><path class=\"v-line\" d=\"M70 78 Q68 68 72 64 L80 64 Q84 68 82 78\"/>", "bin": ""}, {"id": "batteries", "fam": "Special", "name": "Batteries", "look": "Cardboard collection box on the neighbour shelf", "note": "Household batteries.", "yes": ["AA, AAA, C, D, 9-volt, and button batteries", "Rechargeable batteries from small devices"], "no": [["Car batteries", "A depot that takes them"], ["Damaged, swollen, or leaking batteries", "Send a request in the Building Stack app"]], "tip": "Batteries can start fires in garbage and recycling trucks. Put tape over the ends of lithium, button, and 9-volt batteries before you drop them in.", "icon": "<path class=\"v-line\" d=\"M46 34 L74 34 Q76 34 76 36 L76 76 Q76 78 74 78 L46 78 Q44 78 44 76 L44 36 Q44 34 46 34\"/><path class=\"v-line\" d=\"M54 34 L54 28 L66 28 L66 34\"/><path class=\"v-line\" d=\"M60 42 L60 50 M56 46 L64 46\"/><path class=\"v-soft\" d=\"M56 68 L64 68\"/><path class=\"v-soft\" d=\"M44 58 L76 58\"/><path class=\"v-soft\" d=\"M24 84 Q60 90 96 84\"/>", "bin": "<rect x=\"24\" y=\"44\" width=\"40\" height=\"40\" rx=\"2\" fill=\"#d2b48c\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><rect x=\"26\" y=\"24\" width=\"36\" height=\"20\" fill=\"#2f3f8f\" stroke=\"#475f6a\" stroke-width=\"1.4\"/>"}, {"id": "garbage", "fam": "Garbage", "name": "Garbage", "look": "Green dumpsters with a white “Garbage” label", "note": "Only what fits nowhere else.", "yes": ["Diapers and pet waste", "Broken dishes, mugs, and drinking glasses, wrapped", "Toothpaste tubes and six-pack rings", "Compostable plastic bags"], "no": [["Food scraps", "Organics"], ["Paper and cardboard", "Paper or Flattened cardboard"], ["Containers", "Containers"], ["Batteries", "Batteries"], ["Electronics, appliances, and mattresses", "See “Things that leave the building”"], ["Paint, oil, medications, and hazardous items", "See “Things that leave the building”"]], "tip": "Tie your bag and close the dumpster lid when you are done. Closed lids keep smells in and pests out.", "icon": "<path class=\"v-line\" d=\"M44 44 Q30 56 34 70 Q38 80 60 80 Q82 80 86 70 Q90 56 76 44\"/><path class=\"v-line\" d=\"M44 44 Q60 48 76 44\"/><path class=\"v-line\" d=\"M50 44 Q46 34 52 28 Q58 34 60 30 Q62 34 68 28 Q74 34 70 44\"/><path class=\"v-soft\" d=\"M52 54 Q50 64 54 72 M68 54 Q70 64 66 72\"/><path class=\"v-soft\" d=\"M24 86 Q60 92 96 86\"/>", "bin": "<path d=\"M4 40 L84 40 L76 80 L12 80 Z\" fill=\"#2e7d4f\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M2 40 L10 26 L86 30 L86 40 Z\" fill=\"#475f6a\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><rect x=\"22\" y=\"50\" width=\"44\" height=\"11\" rx=\"1.5\" fill=\"#fff\" stroke=\"#475f6a\" stroke-width=\"1.2\"/><circle cx=\"20\" cy=\"83\" r=\"4\" fill=\"#fff\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"68\" cy=\"83\" r=\"4\" fill=\"#fff\" stroke=\"#475f6a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/>"}];
+const ITEMS=[{"t": "Pizza box, clean", "b": "paper", "w": "", "u": ""}, {"t": "Pizza box, greasy", "b": "organics", "w": "", "u": ""}, {"t": "Coffee cup", "b": "containers", "w": "", "u": ""}, {"t": "Coffee cup lid", "b": "containers", "w": "", "u": ""}, {"t": "Coffee grounds", "b": "organics", "w": "", "u": ""}, {"t": "Tea bags", "b": "organics", "w": "", "u": ""}, {"t": "Newspaper", "b": "paper", "w": "", "u": ""}, {"t": "Magazine", "b": "paper", "w": "", "u": ""}, {"t": "Mail and envelopes", "b": "paper", "w": "", "u": ""}, {"t": "Cereal box", "b": "paper", "w": "", "u": ""}, {"t": "Egg carton", "b": "paper", "w": "", "u": ""}, {"t": "Paper bag", "b": "paper", "w": "", "u": ""}, {"t": "Shredded paper", "b": "paper", "w": "", "u": ""}, {"t": "Book", "b": "shelf", "w": "", "u": ""}, {"t": "Amazon box", "b": "cardboard", "w": "", "u": ""}, {"t": "Moving box", "b": "cardboard", "w": "", "u": ""}, {"t": "Yogurt tub", "b": "containers", "w": "", "u": ""}, {"t": "Shampoo bottle", "b": "containers", "w": "", "u": ""}, {"t": "Laundry jug", "b": "containers", "w": "", "u": ""}, {"t": "Takeout container, plastic", "b": "containers", "w": "", "u": ""}, {"t": "Tin can", "b": "containers", "w": "", "u": ""}, {"t": "Aluminum foil", "b": "containers", "w": "", "u": ""}, {"t": "Milk carton", "b": "containers", "w": "", "u": ""}, {"t": "Soup carton", "b": "containers", "w": "", "u": ""}, {"t": "Ice cream tub", "b": "containers", "w": "", "u": ""}, {"t": "Spray can, empty", "b": "containers", "w": "", "u": ""}, {"t": "Jar lid", "b": "containers", "w": "", "u": ""}, {"t": "Pasta sauce jar", "b": "glass", "w": "", "u": ""}, {"t": "Jam jar", "b": "glass", "w": "", "u": ""}, {"t": "Olive oil bottle", "b": "glass", "w": "", "u": ""}, {"t": "Wine bottle", "b": "refund", "w": "", "u": ""}, {"t": "Beer bottle", "b": "refund", "w": "", "u": ""}, {"t": "Beer can", "b": "refund", "w": "", "u": ""}, {"t": "Pop can", "b": "refund", "w": "", "u": ""}, {"t": "Water bottle", "b": "refund", "w": "", "u": ""}, {"t": "Juice box", "b": "refund", "w": "", "u": ""}, {"t": "Liquor bottle", "b": "refund", "w": "", "u": ""}, {"t": "Plastic bag", "b": "flexible", "w": "", "u": ""}, {"t": "Bread bag", "b": "flexible", "w": "", "u": ""}, {"t": "Chip bag", "b": "flexible", "w": "", "u": ""}, {"t": "Candy wrapper", "b": "flexible", "w": "", "u": ""}, {"t": "Zipper bag", "b": "flexible", "w": "", "u": ""}, {"t": "Bubble wrap", "b": "flexible", "w": "", "u": ""}, {"t": "Air pillows", "b": "flexible", "w": "", "u": ""}, {"t": "Plastic mailer", "b": "flexible", "w": "", "u": ""}, {"t": "Cling wrap", "b": "flexible", "w": "", "u": ""}, {"t": "Banana peel", "b": "organics", "w": "", "u": ""}, {"t": "Bones", "b": "organics", "w": "", "u": ""}, {"t": "Leftovers", "b": "organics", "w": "", "u": ""}, {"t": "Napkins and paper towels, used", "b": "organics", "w": "", "u": ""}, {"t": "Cut flowers", "b": "organics", "w": "", "u": ""}, {"t": "Clothing", "b": "clothes", "w": "", "u": ""}, {"t": "Shoes", "b": "clothes", "w": "", "u": ""}, {"t": "Kitchenware", "b": "shelf", "w": "", "u": ""}, {"t": "Small decor", "b": "shelf", "w": "", "u": ""}, {"t": "Batteries", "b": "batteries", "w": "", "u": ""}, {"t": "Diapers", "b": "garbage", "w": "", "u": ""}, {"t": "Pet waste", "b": "garbage", "w": "", "u": ""}, {"t": "Toothpaste tube", "b": "garbage", "w": "", "u": ""}, {"t": "Compostable bag", "b": "garbage", "w": "", "u": ""}, {"t": "Broken dishes", "b": "garbage", "w": "", "u": ""}, {"t": "Drinking glass", "b": "garbage", "w": "", "u": ""}, {"t": "Six-pack rings", "b": "garbage", "w": "", "u": ""}, {"t": "Styrofoam", "b": "", "w": "A Recycle BC depot", "u": "https://recyclebc.ca/what-can-i-recycle/foam-packaging/"}, {"t": "Electronics", "b": "", "w": "A Return-It electronics depot", "u": "https://www.return-it.ca/electronics"}, {"t": "Small appliances", "b": "", "w": "A Return-It electronics depot", "u": "https://www.return-it.ca/electronics"}, {"t": "Light bulbs", "b": "", "w": "A Product Care recycling location", "u": "https://www.productcare.org/lights/"}, {"t": "Medications", "b": "", "w": "A participating pharmacy", "u": "https://www2.gov.bc.ca/gov/content/environment/waste-management/recycling/extended-producer-responsibility/pharmaceuticals"}, {"t": "Paint", "b": "", "w": "A Product Care recycling location", "u": "https://www.productcare.org/province/british-columbia/"}, {"t": "Propane tank", "b": "", "w": "Search Metro Vancouver Recycles", "u": "https://metrovancouverrecycles.org"}, {"t": "Mattress", "b": "", "w": "West End Recycling", "u": "https://westendrecycling.ca/"}, {"t": "Furniture", "b": "", "w": "West End Recycling", "u": "https://westendrecycling.ca/"}];
+const FAMS=["All","Recycle","Compost","Give","Special","Garbage"];
+const $=id=>document.getElementById(id);
+const byId=Object.fromEntries(BINS.map(b=>[b.id,b]));
+const byName=Object.fromEntries(BINS.map(b=>[b.name,b]));
+const svg=inner=>`<svg viewBox="0 0 120 96" aria-hidden="true" focusable="false">${inner}</svg>`;
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* gallery */
+$("gallery").innerHTML=BINS.map(b=>`<button class="bin-card" type="button" data-id="${b.id}" data-fam="${b.fam}" aria-haspopup="dialog">
+  <span class="v-figure">${svg(b.icon)}</span>
+  <span class="bc-fam">${b.fam}</span>
+  <span class="bc-name">${esc(b.name)}</span>
+  <span class="bc-note">${esc(b.note)}</span>
+  <span class="bc-open">Open guide</span></button>`).join("");
+$("gallery").addEventListener("click",e=>{const c=e.target.closest(".bin-card"); if(c) openBin(c.dataset.id,c)});
+
+/* filter */
+$("filter").innerHTML=FAMS.map((f,i)=>`<button class="chip" type="button" aria-pressed="${i===0}" data-fam="${f}">${f}</button>`).join("");
+function setFam(f){
+  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.fam===f));
+  let n=0;
+  document.querySelectorAll(".bin-card").forEach(c=>{const show=f==="All"||c.dataset.fam===f; c.hidden=!show; if(show)n++});
+  $("count").textContent=n+(n===1?" bin":" bins");
+}
+$("filter").addEventListener("click",e=>{const c=e.target.closest(".chip"); if(c) setFam(c.dataset.fam)});
+setFam("All");
+
+/* search */
+function search(){
+  const q=$("q").value.trim().toLowerCase();
+  if(q.length<2){$("results").innerHTML="";$("status").textContent="";return}
+  const hits=ITEMS.filter(i=>i.t.toLowerCase().includes(q)).slice(0,8);
+  $("results").innerHTML=hits.map(i=>i.b
+    ?`<li><button type="button" data-id="${i.b}"><span>${esc(i.t)}</span><span class="to">${esc(byId[i.b].name)}</span></button></li>`
+    :`<li><div class="away"><span>${esc(i.t)}</span><span class="to">${i.u?`<a href="${i.u}">${esc(i.w)}</a>`:esc(i.w)}</span></div></li>`).join("");
+  $("status").innerHTML=hits.length?hits.length+(hits.length===1?" match":" matches"):'No match. Check the label on the bin, or try the <a href="https://recyclebc.ca/app/">Recycle BC app</a>.';
+}
+$("q").addEventListener("input",search);
+$("results").addEventListener("click",e=>{const b=e.target.closest("button"); if(b) openBin(b.dataset.id,b)});
+
+/* keeps the address in step with the open bin; skipped where the browser blocks it, such as an embedded preview */
+function setHash(h){try{history.replaceState(null,"",h||location.pathname+location.search)}catch(e){}}
+
+/* panel */
+let opener=null;
+const tabs=["yes","no","tip"];
+function selectTab(k,focus){
+  tabs.forEach(t=>{const on=t===k; $("t-"+t).setAttribute("aria-selected",on); $("t-"+t).tabIndex=on?0:-1; $("l-"+t).hidden=!on});
+  if(focus) $("t-"+k).focus();
+}
+function goesTo(where){
+  if(!where) return "";
+  const target=byName[where];
+  return `<span class="goes">Instead: ${target?`<button type="button" data-id="${target.id}">${esc(where)}</button>`:esc(where)}</span>`;
+}
+function openBin(id,from){
+  const b=byId[id]; if(!b) return;
+  if(from && !$("panel").contains(from)) opener=from;
+  $("p-fam").textContent=b.fam;
+  $("p-title").textContent=b.name;
+  $("p-look").textContent=b.look;
+  $("p-figure").innerHTML=svg(b.icon)+(b.bin?`<svg viewBox="0 0 90 96" aria-hidden="true" focusable="false" style="width:90px">${b.bin}</svg>`:"");
+  $("l-yes").innerHTML="<ul>"+b.yes.map(y=>`<li>${esc(y)}</li>`).join("")+"</ul>";
+  $("l-no").innerHTML="<ul>"+b.no.map(n=>`<li>${esc(n[0])}${goesTo(n[1])}</li>`).join("")+"</ul>";
+  $("l-tip").innerHTML=`<p>${esc(b.tip)}</p>`;
+  selectTab("yes");
+  $("scrim").hidden=false; requestAnimationFrame(()=>$("scrim").classList.add("is-open"));
+  $("panel").classList.add("is-open"); $("panel").setAttribute("aria-hidden","false");
+  $("page").inert=true;
+  document.querySelector(".panel-scroll").scrollTop=0;
+  $("closebtn").focus();
+  setHash("#"+id);
+}
+function closePanel(){
+  $("panel").classList.remove("is-open"); $("panel").setAttribute("aria-hidden","true");
+  $("scrim").classList.remove("is-open"); setTimeout(()=>{$("scrim").hidden=true},300);
+  $("page").inert=false;
+  setHash("");
+  if(opener&&document.contains(opener)) opener.focus();
+  opener=null;
+}
+$("closebtn").addEventListener("click",closePanel);
+$("scrim").addEventListener("click",closePanel);
+$("l-no").addEventListener("click",e=>{const b=e.target.closest("button[data-id]"); if(b) openBin(b.dataset.id)});
+document.querySelector(".tabs").addEventListener("click",e=>{const t=e.target.closest(".tab"); if(t) selectTab(t.id.slice(2))});
+document.querySelector(".tabs").addEventListener("keydown",e=>{
+  const i=tabs.findIndex(t=>$("t-"+t).getAttribute("aria-selected")==="true");
+  if(e.key==="ArrowRight"){selectTab(tabs[(i+1)%3],true);e.preventDefault()}
+  if(e.key==="ArrowLeft"){selectTab(tabs[(i+2)%3],true);e.preventDefault()}
+});
+document.addEventListener("keydown",e=>{
+  if(!$("panel").classList.contains("is-open")) return;
+  if(e.key==="Escape"){closePanel();return}
+  if(e.key==="Tab"){
+    const f=[...$("panel").querySelectorAll('button:not([tabindex="-1"]),[tabindex="0"]:not([hidden])')].filter(el=>el.offsetParent!==null);
+    const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){last.focus();e.preventDefault()}
+    else if(!e.shiftKey&&document.activeElement===last){first.focus();e.preventDefault()}
+  }
+});
+/* a link or QR code can open one bin directly, for example index.html#glass */
+if(byId[location.hash.slice(1)]) openBin(location.hash.slice(1));
+</script>
+</body>
+</html>
